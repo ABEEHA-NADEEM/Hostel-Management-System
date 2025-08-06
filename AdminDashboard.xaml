@@ -1,0 +1,145 @@
+<Window x:Class="HostelManagement.AdminDashboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Admin Dashboard" Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <!-- Modern Gradient Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="0,10,0,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" CornerRadius="8">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#1A1919" Offset="0"/>
+                                    <GradientStop Color="#A293C6" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="Black"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Shadow Effect -->
+        <DropShadowEffect x:Key="CardShadow" Color="#888888" BlurRadius="20" ShadowDepth="4" Opacity="0.15"/>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Main Gradient Background -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#1A1919" Offset="0"/>
+                <GradientStop Color="#584B7D" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <TextBlock Text="Admin Dashboard"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       FontFamily="Segoe UI"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"
+                       Effect="{StaticResource CardShadow}"/>
+
+            <!-- Main Content Grid -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Sidebar Panel with White Background -->
+                <Border CornerRadius="12" Padding="20"
+                        Margin="0,0,20,0" Effect="{StaticResource CardShadow}" Background="White">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <!-- Student Management -->
+                            <TextBlock Text="Student Management" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <Button x:Name="btnStudentDetail" Content="View Student Details" 
+                                    Style="{StaticResource ModernButton}" Click="btnStudentDetail_Click"/>
+
+                            <!-- Room Management -->
+                            <TextBlock Text="Room Management" FontWeight="Bold" Margin="0,15,0,5"/>
+                            <Button x:Name="btnViewApplication" Content="View Room Applications" 
+                                    Style="{StaticResource ModernButton}" Click="btnViewApplication_Click"/>
+                            <Button x:Name="btnApproveApplication" Content="Approve Application" 
+                                    Style="{StaticResource ModernButton}" Click="btnApproveApplication_Click"/>
+                            <Button x:Name="btnVerifyPayment" Content="Verify Payment" 
+                                    Style="{StaticResource ModernButton}" Click="btnVerifyPayment_Click"/>
+                            <Button x:Name="btnDeleteApplication" Content="Delete Application" 
+                                    Style="{StaticResource ModernButton}" Click="btnDeleteApplication_Click"/>
+                            <Button x:Name="btnViewRooms" Content="View Rooms" 
+                                    Style="{StaticResource ModernButton}" Click="btnViewRooms_Click"/>
+                            <Button x:Name="btnRecalculateOccupancy" Content="Recalculate Occupancy" 
+                                    Style="{StaticResource ModernButton}" Click="btnRecalculateOccupancy_Click"/>
+
+                            <!-- Mess Management -->
+                            <TextBlock Text="Mess Management" FontWeight="Bold" Margin="0,15,0,5"/>
+                            <Button x:Name="btnViewMessSubscriptions" Content="View Mess Subscriptions" 
+                                    Style="{StaticResource ModernButton}" Click="btnViewMessSubscriptions_Click"/>
+                            <Button x:Name="btnApproveMessSubscription" Content="Approve Mess Subscription" 
+                                    Style="{StaticResource ModernButton}" Click="btnApproveMessSubscription_Click"/>
+                            <Button x:Name="btnVerifyMessPayment" Content="Verify Mess Payment" 
+                                    Style="{StaticResource ModernButton}" Click="btnVerifyMessPayment_Click"/>
+
+                            <!-- Complaints Management -->
+                            <TextBlock Text="Complaints" FontWeight="Bold" Margin="0,15,0,5"/>
+                            <Button x:Name="btnViewComplaints" Content="View Complaints" 
+                                    Style="{StaticResource ModernButton}" Click="btnViewComplaints_Click"/>
+
+                            <!-- System -->
+                            <TextBlock Text="System" FontWeight="Bold" Margin="0,15,0,5"/>
+                            <Button x:Name="btnBack" Content="Back to Main" 
+                                    Style="{StaticResource ModernButton}" Click="btnBack_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Data Grid Panel -->
+                <Border Grid.Column="1" Background="White" CornerRadius="12"
+                        Padding="10" Effect="{StaticResource CardShadow}">
+                    <DataGrid x:Name="dataGridHostel"
+                              AutoGenerateColumns="True"
+                              SelectionChanged="dataGridHostel_SelectionChanged"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="None"
+                              BorderThickness="0"
+                              Background="White"
+                              Foreground="#333"
+                              RowBackground="#FAFAFA"
+                              AlternatingRowBackground="#F0F0F0"
+                              ColumnHeaderHeight="35"
+                              FontSize="14"/>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
